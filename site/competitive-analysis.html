@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Competitive Analysis — Next Level Tires and Detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f6f4f0;
+    --card:#fffefa;
+    --ink:#1c1b18;
+    --ink-soft:#3f3d38;
+    --hairline:rgba(28,27,24,.12);
+    --terracotta:#c45d3e;
+    --navy:#1B2D6B;
+    --royal:#1E5BC6;
+    --red:#D72E2A;
+    --yellow:#F5C518;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'DM Sans',system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.65;
+    position:relative;
+  }
+  /* grain overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:80px 56px 96px;
+    position:relative;
+    z-index:1;
+  }
+  h1,h2,h3,h4{
+    font-family:'Instrument Serif',Georgia,serif;
+    font-weight:400;
+    line-height:1.05;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  h1{font-size:74px}
+  h2{font-size:46px;margin-top:64px}
+  h3{font-size:28px;margin-top:32px}
+  h4{font-size:21px;margin:0 0 8px}
+  p{margin:.9em 0}
+  a{color:var(--terracotta);text-decoration:none;border-bottom:1px solid var(--terracotta)}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:11px;
+    font-weight:600;
+    color:var(--terracotta);
+  }
+  .cover{
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:48px;
+    margin-bottom:24px;
+  }
+  .cover .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:36px;
+    color:var(--ink-soft);
+    font-size:13px;
+  }
+  .badge{
+    display:inline-block;
+    padding:6px 12px;
+    border:1px solid var(--terracotta);
+    color:var(--terracotta);
+    border-radius:999px;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .lead{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-size:24px;
+    line-height:1.5;
+    color:var(--ink-soft);
+    max-width:64ch;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--hairline);
+    border-left:4px solid var(--terracotta);
+    border-radius:10px;
+    padding:28px 32px;
+    margin:18px 0;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+    transition:box-shadow .25s ease,transform .25s ease;
+  }
+  .card:hover{box-shadow:0 12px 30px rgba(28,27,24,.08);transform:translateY(-1px)}
+  .card.navy{border-left-color:var(--navy)}
+  .card.royal{border-left-color:var(--royal)}
+  .card.red{border-left-color:var(--red)}
+  .card.yellow{border-left-color:var(--yellow)}
+  .swatches{
+    display:flex;
+    gap:8px;
+    margin:14px 0 6px;
+    flex-wrap:wrap;
+  }
+  .sw{
+    width:46px;height:46px;border-radius:6px;
+    border:1px solid var(--hairline);
+    position:relative;
+    font-size:9px;
+    font-weight:600;
+    color:#fff;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding:0 4px 4px;
+    text-shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+  .pill{
+    display:inline-block;
+    background:rgba(196,93,62,.1);
+    color:var(--terracotta);
+    border-radius:999px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.04em;
+    padding:5px 11px;
+    margin:3px 4px 3px 0;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:18px 0;
+    font-size:13px;
+    background:var(--card);
+    border:1px solid var(--hairline);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  th{
+    text-align:left;
+    background:rgba(28,27,24,.04);
+    font-weight:600;
+    padding:12px 14px;
+    border-bottom:1px solid var(--hairline);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  td{
+    padding:11px 14px;
+    border-bottom:1px solid var(--hairline);
+    vertical-align:top;
+  }
+  tr:last-child td{border-bottom:none}
+  td.score{text-align:center;font-weight:600}
+  tr.total td{font-weight:700;background:rgba(196,93,62,.06)}
+  ul{padding-left:22px;margin:.6em 0}
+  li{margin:.35em 0}
+  .number{
+    font-family:'Instrument Serif',serif;
+    font-size:80px;
+    line-height:1;
+    color:var(--terracotta);
+    opacity:.55;
+    font-style:italic;
+  }
+  .pattern{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:24px;
+    align-items:start;
+    margin:28px 0;
+    padding-bottom:28px;
+    border-bottom:1px dashed var(--hairline);
+  }
+  .pattern:last-child{border-bottom:none}
+  .flow{
+    margin:36px 0;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .flow svg{display:block;margin:0 auto 8px}
+  footer{
+    margin-top:80px;
+    padding-top:36px;
+    border-top:1px solid var(--hairline);
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    letter-spacing:.04em;
+  }
+  @media (max-width:640px){
+    .wrap{padding:48px 22px 64px}
+    h1{font-size:52px}
+    h2{font-size:34px}
+    h3{font-size:22px}
+    .pattern{grid-template-columns:1fr;gap:8px}
+    .number{font-size:54px}
+  }
+  @media print{
+    body::before{display:none}
+    .wrap{padding:32px 28px;max-width:none}
+    .card{break-inside:avoid;box-shadow:none}
+    h2{page-break-before:auto;break-after:avoid}
+    h3{break-after:avoid}
+    a{color:var(--ink);border-color:transparent}
+    @page{size:A4;margin:18mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="cover">
+    <span class="badge">Competitive Analysis</span>
+    <h1>The Mobile Tire &amp; Detail Market in Jackson, Mississippi.</h1>
+    <p class="lead">A study of who's serving Jackson today, what the leaders do differently, and where Next Level Tires and Detail can win.</p>
+    <div class="meta">
+      <div><strong>Prepared for</strong> &nbsp;Next Level Tires and Detail · 4968 US-80, Jackson, MS</div>
+      <div>April 2026</div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Executive Summary</span>
+    <h2>The market is wide open.</h2>
+    <p>Jackson Metro has roughly a dozen mobile tire and mobile detail providers, but no single competitor owns both lanes. Detail-only shops show empty review sections and "free estimate" CTAs without price anchoring. Tire-only shops live on Yelp listings and tow company websites. National benchmarks like Tampa Tire Rescue and LI Car Guys prove the playbook: a quantified speed promise, sticky click-to-call, tiered packaging with starting prices, and real social proof. Next Level can ship all of it.</p>
+    <p>The strategic wedge is the combo. <strong>One brand, one number, one van — tires fixed where you parked, details done while you work.</strong> No local competitor owns this position.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Competitor Profiles · Top 5</span>
+    <h2>Who matters in this market.</h2>
+
+    <div class="card navy">
+      <h4>DRIVE Roadside (Jackson)</h4>
+      <p style="color:var(--ink-soft);font-size:13px;margin-top:0">National marketplace · driveroadside.com/jackson</p>
+      <div class="swatches">
+        <div class="sw" style="background:#0d2f4f">0d2f4f</div>
+        <div class="sw" style="background:#ffd200;color:#1c1b18;text-shadow:none">ffd200</div>
+        <div class="sw" style="background:#ffffff;color:#1c1b18;text-shadow:none;border:1px solid #ccc">white</div>
+      </div>
+      <p><strong>Strengths.</strong> 4.6-star Trustpilot rating across 3,742 reviews. Quoted 25–45 minute response window. "Licensed &amp; Insured" badges next to hero. Real-time GPS tracking after booking.</p>
+      <p><strong>Weaknesses.</strong> Generic to Jackson — drivers know they're calling a marketplace, not a local crew. No detailing offer.</p>
+      <span class="pill">Score: 69 / 80</span>
+      <span class="pill">Top in: trust signals</span>
+    </div>
+
+    <div class="card royal">
+      <h4>LI Car Guys</h4>
+      <p style="color:var(--ink-soft);font-size:13px;margin-top:0">National benchmark · limobilecarguy.com</p>
+      <div class="swatches">
+        <div class="sw" style="background:#111111">111</div>
+        <div class="sw" style="background:#c41e3a">c41e3a</div>
+        <div class="sw" style="background:#f4f4f2;color:#1c1b18;text-shadow:none;border:1px solid #ccc">f4f4f2</div>
+      </div>
+      <p><strong>Strengths.</strong> "Long Island's #1 Mobile Detailing &amp; Vehicle Protection Center." 5-star badges from Google, Facebook, and HouseCallPro. Deep service menu (PPF, ceramic, vinyl, paint correction, rim coating). VIP membership program. Owner-personalized voice.</p>
+      <p><strong>Weaknesses.</strong> Detail only — no tire offer. Premium pricing tier is implied but never fully shown.</p>
+      <span class="pill">Score: 70 / 80</span>
+      <span class="pill">Top in: premium positioning</span>
+    </div>
+
+    <div class="card red">
+      <h4>Tampa Tire Rescue</h4>
+      <p style="color:var(--ink-soft);font-size:13px;margin-top:0">National benchmark · tampatirerescue.com</p>
+      <div class="swatches">
+        <div class="sw" style="background:#101010">101</div>
+        <div class="sw" style="background:#cf2027">cf2027</div>
+        <div class="sw" style="background:#f9f9f7;color:#1c1b18;text-shadow:none;border:1px solid #ccc">f9f9f7</div>
+      </div>
+      <p><strong>Strengths.</strong> Hero claim: "20-minute response." Phone-first design — giant tap-to-call CTA above the fold. Service menu covers tire, battery, lockout, fuel — the full roadside spectrum. Open 24/7.</p>
+      <p><strong>Weaknesses.</strong> Inconsistent CTA phone numbers across the page. No before/after work. No detail offer.</p>
+      <span class="pill">Score: 62 / 80</span>
+      <span class="pill">Top in: speed promise + click-to-call</span>
+    </div>
+
+    <div class="card yellow">
+      <h4>Elevate SD Mobile</h4>
+      <p style="color:var(--ink-soft);font-size:13px;margin-top:0">National benchmark · elevatesdmobile.com</p>
+      <div class="swatches">
+        <div class="sw" style="background:#222222">222</div>
+        <div class="sw" style="background:#d8a948;color:#1c1b18;text-shadow:none">d8a948</div>
+        <div class="sw" style="background:#f5f3ee;color:#1c1b18;text-shadow:none;border:1px solid #ccc">f5f3ee</div>
+      </div>
+      <p><strong>Strengths.</strong> Best-in-class package architecture. Detail tiers: Express → Enhanced → Elevated. Coating tiers: Standard → Premium → Deluxe. Add-ons clearly listed. Time-per-service shown. "Get Free Quote" plus "Book Now" plus "Text Now" — three conversion paths matched to service type.</p>
+      <p><strong>Weaknesses.</strong> Visuals are clean but generic. Limited social proof above the fold.</p>
+      <span class="pill">Score: 63 / 80</span>
+      <span class="pill">Top in: package architecture</span>
+    </div>
+
+    <div class="card">
+      <h4>Every Last Detail MS</h4>
+      <p style="color:var(--ink-soft);font-size:13px;margin-top:0">Local competitor · everylastdetailms.com</p>
+      <div class="swatches">
+        <div class="sw" style="background:#1f3a8a">1f3a8a</div>
+        <div class="sw" style="background:#ffffff;color:#1c1b18;text-shadow:none;border:1px solid #ccc">white</div>
+      </div>
+      <p><strong>Strengths.</strong> Owner-led brand voice ("Meet your detailer — Zack"). CarFax Care Certified Shop status. "Book Online" CTA repeated 7 times. Clear service area: Jackson Metro.</p>
+      <p><strong>Weaknesses.</strong> No pricing transparency. Generic blue-and-white design. Reviews referenced but not embedded above the fold. No tire offer.</p>
+      <span class="pill">Score: 55 / 80</span>
+      <span class="pill">Top in: local trust + booking-funnel discipline</span>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Comparison Matrix</span>
+    <h2>Scored side by side.</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th class="score">Search</th>
+          <th class="score">Reviews</th>
+          <th class="score">Visual</th>
+          <th class="score">Mobile</th>
+          <th class="score">Content</th>
+          <th class="score">Proof</th>
+          <th class="score">CTA</th>
+          <th class="score">Speed</th>
+          <th class="score">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>LI Car Guys</td><td class="score">8</td><td class="score">9</td><td class="score">9</td><td class="score">9</td><td class="score">9</td><td class="score">9</td><td class="score">9</td><td class="score">8</td><td class="score">70</td></tr>
+        <tr><td>DRIVE Roadside</td><td class="score">9</td><td class="score">9</td><td class="score">8</td><td class="score">9</td><td class="score">8</td><td class="score">9</td><td class="score">9</td><td class="score">8</td><td class="score">69</td></tr>
+        <tr><td>Elevate SD Mobile</td><td class="score">7</td><td class="score">7</td><td class="score">8</td><td class="score">8</td><td class="score">9</td><td class="score">7</td><td class="score">9</td><td class="score">8</td><td class="score">63</td></tr>
+        <tr><td>Tampa Tire Rescue</td><td class="score">8</td><td class="score">7</td><td class="score">7</td><td class="score">8</td><td class="score">8</td><td class="score">7</td><td class="score">9</td><td class="score">8</td><td class="score">62</td></tr>
+        <tr><td>Every Last Detail MS</td><td class="score">6</td><td class="score">7</td><td class="score">6</td><td class="score">7</td><td class="score">6</td><td class="score">7</td><td class="score">9</td><td class="score">7</td><td class="score">55</td></tr>
+        <tr><td>Interstate Fleet Services</td><td class="score">6</td><td class="score">5</td><td class="score">6</td><td class="score">7</td><td class="score">7</td><td class="score">6</td><td class="score">7</td><td class="score">7</td><td class="score">51</td></tr>
+        <tr><td>Mobile Tire Rescue (MD)</td><td class="score">6</td><td class="score">6</td><td class="score">5</td><td class="score">6</td><td class="score">7</td><td class="score">6</td><td class="score">7</td><td class="score">7</td><td class="score">50</td></tr>
+        <tr><td>SuperShine Detailing</td><td class="score">5</td><td class="score">4</td><td class="score">6</td><td class="score">6</td><td class="score">6</td><td class="score">4</td><td class="score">6</td><td class="score">6</td><td class="score">43</td></tr>
+        <tr><td>Professional Touch</td><td class="score">4</td><td class="score">5</td><td class="score">4</td><td class="score">5</td><td class="score">5</td><td class="score">4</td><td class="score">5</td><td class="score">6</td><td class="score">38</td></tr>
+        <tr><td>MJ Tires &amp; Wheels</td><td class="score">5</td><td class="score">6</td><td class="score">2</td><td class="score">2</td><td class="score">1</td><td class="score">5</td><td class="score">3</td><td class="score">3</td><td class="score">27</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <span class="eyebrow">SEO Landscape</span>
+    <h2>Where the searches go unowned.</h2>
+    <p>Jackson Metro keyword competition is moderate. The detail and tire lanes are crowded but no single brand owns the cross-section — and no one has dedicated landing pages for outlying neighborhoods.</p>
+
+    <div class="card">
+      <h4>Owned by leaders</h4>
+      <p style="margin:0"><span class="pill">mobile car detailing Jackson MS</span><span class="pill">auto detail near me Jackson</span><span class="pill">ceramic coating Jackson MS</span><span class="pill">24 hour tire service Jackson</span></p>
+    </div>
+
+    <div class="card royal">
+      <h4>Open opportunity</h4>
+      <p style="margin:0"><span class="pill">mobile tire AND detail Jackson</span><span class="pill">same-day mobile detail Jackson</span><span class="pill">mobile detailer Pearl MS</span><span class="pill">mobile detailer Brandon MS</span><span class="pill">mobile detailer Madison MS</span><span class="pill">fleet tire service US-80</span></p>
+    </div>
+
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:18px">Recommendation: build a single high-authority homepage plus a service area page per neighborhood (Pearl, Brandon, Clinton, Ridgeland, Madison, Flowood, Byram). Each page targets a low-competition local keyword cluster.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Patterns of the Top 10%</span>
+    <h2>Eight moves the leaders make.</h2>
+
+    <div class="pattern">
+      <div class="number">01</div>
+      <div>
+        <h3>Lead with a quantified speed promise.</h3>
+        <p>"20-minute response" beats "fast." "Under 30 minutes" beats "24/7" alone. A specific number above the fold converts. Vague promises don't.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="number">02</div>
+      <div>
+        <h3>Click-to-call is the primary CTA.</h3>
+        <p>Tire emergencies are a phone call, not a form. Every tire-lane leader pins a giant tap-to-call button to the screen on mobile. The booking form is the secondary path.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="number">03</div>
+      <div>
+        <h3>Tiered packages with starting prices.</h3>
+        <p>Three tiers, each with a "starts at" price. The losers say "Free Estimate" with no anchor. Visitors leave because they don't know if they can afford it.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="number">04</div>
+      <div>
+        <h3>Real social proof, real volumes.</h3>
+        <p>"5-star rated" alone reads as fake. "4.6 stars across 3,742 reviews" reads as real. Show the volume.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="number">05</div>
+      <div>
+        <h3>Real photography of real work.</h3>
+        <p>Detail leaders show before/after. Tire leaders show vans on highways and lug wrenches in hand. Stock photos kill the sale.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="number">06</div>
+      <div>
+        <h3>Service area named with neighborhoods.</h3>
+        <p>"Jackson, Pearl, Brandon, Clinton, Ridgeland, Madison, Flowood, Byram" beats "Jackson Metro." Neighborhood names also feed local search.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="number">07</div>
+      <div>
+        <h3>Trust signals next to the hero.</h3>
+        <p>"Licensed, insured, certified." A single row of badges right under the headline buys instant credibility before the visitor scrolls.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="number">08</div>
+      <div>
+        <h3>Two paths, one site.</h3>
+        <p>Tire = phone. Detail = scheduled booking. Mixing them confuses both audiences. Leaders give each its own surface and CTA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Recommended Direction</span>
+    <h2>The brief, in one paragraph.</h2>
+    <div class="card navy">
+      <p>Build a navy-and-royal-blue site with a red emergency rail across the top, anchored to Next Level's existing logo. Lead the homepage with a 30-minute response promise on tire and a same-day-while-you-work promise on detail. Click-to-call is the primary CTA, sticky on mobile. Detail gets three packages with starting prices and an online booking funnel. Service area is named explicitly: Jackson, Pearl, Brandon, Clinton, Ridgeland, Madison, Flowood, Byram. Photography is real and on-location. The differentiator — <em>tires AND detail under one number</em> — is in the hero, not the about page.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>Confidential — prepared for Next Level Tires and Detail · April 2026</div>
+    <div style="width:100%;margin-top:20px;padding-top:20px;border-top:1px solid var(--hairline);text-align:center;font-size:12px;letter-spacing:0.08em;">
+      Created by <a href="https://www.chatbotboy.ai/" target="_blank" rel="noopener" style="color:var(--terracotta);font-weight:600;border-bottom:1px solid var(--terracotta);text-decoration:none;">Chatbot Boy AI</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

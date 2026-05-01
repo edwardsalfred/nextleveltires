@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 310" role="img" aria-label="Next Level Tires and Detail">
+  <defs>
+    <style>
+      .nl-wordmark { font-family: 'Anton','Oswald','Arial Narrow',sans-serif; font-weight: 800; }
+      .nl-sub { font-family: 'Anton','Oswald','Arial Narrow',sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="308" height="174" rx="8" fill="#1E5BC6" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="160" y="92" class="nl-wordmark" font-size="74" fill="#D72E2A" stroke="#FFFFFF" stroke-width="3" text-anchor="middle" letter-spacing="-2">NEXT</text>
+  <text x="120" y="166" class="nl-wordmark" font-size="74" fill="#D72E2A" stroke="#FFFFFF" stroke-width="3" text-anchor="middle" letter-spacing="-2">LE</text>
+  <path d="M 144 116 L 168 158 L 210 102" stroke="#F5C518" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="248" y="166" class="nl-wordmark" font-size="74" fill="#D72E2A" stroke="#FFFFFF" stroke-width="3" text-anchor="middle" letter-spacing="-2">EL</text>
+  <rect x="6" y="186" width="308" height="118" rx="8" fill="#1B2D6B" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="160" y="226" class="nl-sub" font-size="34" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">24/7</text>
+  <text x="160" y="260" class="nl-sub" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">MOBILE TIRE</text>
+  <text x="160" y="288" class="nl-sub" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">SERVICE</text>
+</svg>

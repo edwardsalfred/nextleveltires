@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" role="img" aria-label="Next Level Tires and Detail — 24/7 Mobile Tire Service and Pro Detail">
+  <title>Next Level Tires and Detail</title>
+  <defs>
+    <style>
+      .nl-wordmark { font-family: 'Anton','Oswald','Arial Narrow',sans-serif; font-weight: 800; }
+      .nl-sub { font-family: 'Anton','Oswald','Arial Narrow',sans-serif; font-weight: 700; }
+      .nl-script { font-family: 'Caveat','Brush Script MT',cursive; font-style: italic; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Top royal blue panel -->
+  <rect x="10" y="10" width="300" height="170" rx="8" fill="#1E5BC6" stroke="#FFFFFF" stroke-width="6"/>
+
+  <!-- "NEXT" text -->
+  <text x="160" y="92" class="nl-wordmark" font-size="74" fill="#FFFFFF" stroke="#0F1E4D" stroke-width="2"
+        text-anchor="middle" letter-spacing="-2">NEXT</text>
+
+  <!-- "LEVEL" with checkmark V -->
+  <text x="120" y="166" class="nl-wordmark" font-size="74" fill="#FFFFFF" stroke="#0F1E4D" stroke-width="2"
+        text-anchor="middle" letter-spacing="-2">LE</text>
+
+  <!-- Yellow checkmark forming the V -->
+  <path d="M 144 116 L 168 158 L 210 102" stroke="#F5C518" stroke-width="14" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 116 L 168 158 L 210 102" stroke="#FFFFFF" stroke-width="3" fill="none"
+        stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+
+  <!-- "EL" continuation -->
+  <text x="248" y="166" class="nl-wordmark" font-size="74" fill="#FFFFFF" stroke="#0F1E4D" stroke-width="2"
+        text-anchor="middle" letter-spacing="-2">EL</text>
+
+  <!-- Bottom navy panel -->
+  <rect x="10" y="186" width="300" height="118" rx="8" fill="#1B2D6B" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="160" y="226" class="nl-sub" font-size="34" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">24/7</text>
+  <text x="160" y="260" class="nl-sub" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">MOBILE TIRE</text>
+  <text x="160" y="288" class="nl-sub" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">SERVICE</text>
+
+  <!-- Script "and Pro Detail" below badge -->
+  <text x="160" y="340" class="nl-script" font-size="34" fill="#FFFFFF" text-anchor="middle">and Pro Detail</text>
+</svg>
